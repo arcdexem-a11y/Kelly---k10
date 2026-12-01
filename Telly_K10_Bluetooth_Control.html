@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Telly K10 - Bluetooth Config</title>
+<style>
+:root{font-family:Arial,Helvetica,sans-serif;color:#172033;background:#f3f6fb}
+*{box-sizing:border-box}body{margin:0;padding:24px}
+main{max-width:900px;margin:auto}.head{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+h1{font-size:26px;margin:0 0 6px}.sub{color:#5b667a;margin:0 0 20px}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 3px 12px #1720330a}
+button{border:0;border-radius:10px;padding:11px 16px;font-weight:700;cursor:pointer;background:#2563eb;color:white}
+button.secondary{background:#e8eef8;color:#1e293b}button.danger{background:#b91c1c}
+button:disabled{opacity:.5;cursor:not-allowed}
+.status{display:inline-flex;align-items:center;gap:8px;font-weight:700}
+.dot{width:10px;height:10px;border-radius:50%;background:#94a3b8}.dot.on{background:#16a34a}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+label{display:block;font-size:14px;font-weight:700;margin-bottom:6px}
+input,textarea,select{width:100%;padding:10px 11px;border:1px solid #cbd5e1;border-radius:9px;font:inherit}
+textarea{min-height:64px;resize:vertical}
+.field{min-width:0}.hint{font-size:12px;color:#64748b;margin-top:5px}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+h2{font-size:18px;margin:0 0 14px}.log{background:#0f172a;color:#dbeafe;border-radius:10px;padding:12px;min-height:110px;max-height:220px;overflow:auto;white-space:pre-wrap;font:12px/1.5 Consolas,monospace}
+.note{font-size:13px;color:#475569;line-height:1.5}.swatches{display:flex;gap:10px;flex-wrap:wrap}.swatch{width:36px;height:36px;border-radius:50%;border:3px solid white;box-shadow:0 0 0 1px #94a3b8;cursor:pointer}.swatch[aria-pressed="true"]{box-shadow:0 0 0 3px #2563eb}.timer{font-size:32px;font-weight:800;font-variant-numeric:tabular-nums}.pill{display:inline-block;padding:5px 9px;border-radius:99px;background:#e8eef8;font-size:12px;font-weight:700}
+</style>
+</head>
+<body>
+<main>
+  <div class="head">
+    <div><h1>Telly K10 – Bảng điều khiển Bluetooth</h1><p class="sub">Tùy chỉnh khuôn mặt, thông báo, cảm biến và thời gian học tập qua Bluetooth.</p></div>
+    <div class="status"><span id="dot" class="dot"></span><span id="status">Chưa kết nối</span></div>
+  </div>
+
+  <section class="card">
+    <h2>Kết nối thiết bị</h2>
+    <div class="actions">
+      <button id="connect">Kết nối Telly K10</button>
+      <button id="disconnect" class="secondary" disabled>Ngắt kết nối</button>
+      <button id="get" class="secondary" disabled>Đọc cấu hình</button>
+      <button id="save" class="secondary" disabled>Lưu vào K10</button>
+    </div>
+    <p class="note">Bật Bluetooth trên máy tính, sau đó bấm Kết nối và chọn <b>Telly-K10-Config</b>. Trang web hoạt động tốt nhất trên Google Chrome hoặc Microsoft Edge.</p>
+  </section>
+
+  <section class="card">
+    <h2>Ngưỡng cảm biến</h2>
+    <div class="grid">
+      <div class="field"><label for="lux_dark">Ngưỡng tối (lux)</label><input id="lux_dark" type="number" min="10" max="1000" value="200"></div>
+      <div class="field"><label for="lux_bright">Ngưỡng sáng (lux)</label><input id="lux_bright" type="number" min="20" max="1200" value="245"></div>
+      <div class="field"><label for="wake_cm">Khoảng cách đánh thức (cm)</label><input id="wake_cm" type="number" min="10" max="200" step="0.5" value="40"></div>
+      <div class="field"><label for="near_cm">Ngưỡng ở quá gần (cm)</label><input id="near_cm" type="number" min="3" max="100" step="0.5" value="15"></div>
+      <div class="field"><label for="tilt">Ngưỡng nghiêng (g)</label><input id="tilt" type="number" min="0.1" max="2" step="0.01" value="0.45"></div>
+      <div class="field"><label for="noise_dbfs">Ngưỡng tiếng ồn (dBFS)</label><input id="noise_dbfs" type="number" min="-80" max="0" step="0.5" value="-30"></div>
+      <div class="field"><label for="eye_cm">Khoảng cách nhắc nghỉ mắt (cm)</label><input id="eye_cm" type="number" min="10" max="150" step="0.5" value="35"></div>
+      <div class="field"><label for="temp_high">Nhiệt độ cao cảnh báo (°C)</label><input id="temp_high" type="number" min="20" max="60" step="0.5" value="33"></div>
+      <div class="field"><label for="temp_low">Nhiệt độ thấp cảnh báo (°C)</label><input id="temp_low" type="number" min="-10" max="30" step="0.5" value="17"></div>
+    </div>
+    <div class="actions"><button id="sendSensors" disabled>Gửi các ngưỡng sang K10</button></div>
+    <div style="border-top:1px solid #e2e8f0;margin-top:16px;padding-top:14px">
+      <h2>Hiệu chỉnh sai số cảm biến</h2>
+      <p class="note">Đặt K10 cạnh thiết bị đo/ thước chuẩn, so sánh số đo rồi nhập phần chênh lệch. Ví dụ K10 báo 28°C, nhiệt kế chuẩn báo 27°C thì nhập -1°C.</p>
+      <div class="grid">
+        <div class="field"><label for="dist_offset">Bù sai số khoảng cách (cm)</label><input id="dist_offset" type="number" min="-20" max="20" step="0.1" value="0"><p class="hint">Số dương làm tăng số đo; số âm làm giảm số đo.</p></div>
+        <div class="field"><label for="lux_offset">Bù sai số ánh sáng (lux)</label><input id="lux_offset" type="number" min="-5000" max="5000" step="1" value="0"><p class="hint">Dùng khi so sánh với máy đo lux tham chiếu.</p></div>
+        <div class="field"><label for="temp_offset">Bù sai số nhiệt độ (°C)</label><input id="temp_offset" type="number" min="-10" max="10" step="0.1" value="0"><p class="hint">Dùng khi so sánh với nhiệt kế tham chiếu.</p></div>
+      </div>
+      <div class="actions"><button id="sendCalibration" class="secondary" disabled>Áp dụng hiệu chỉnh</button></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Nội dung lời thoại / thông báo</h2>
+    <div class="grid">
+      <div class="field"><label for="line_focus">Thông báo tập trung</label><textarea id="line_focus">Đang tập trung học nhé!</textarea><button class="sendLine" data-key="line_focus" disabled>Gửi nội dung</button></div>
+      <div class="field"><label for="line_break">Thông báo nghỉ mắt</label><textarea id="line_break">Hết giờ! Nghỉ mắt 20-20-20</textarea><button class="sendLine" data-key="line_break" disabled>Gửi nội dung</button></div>
+      <div class="field"><label for="line_alert">Cảnh báo môi trường</label><textarea id="line_alert">Chú ý môi trường xung quanh!</textarea><button class="sendLine" data-key="line_alert" disabled>Gửi nội dung</button></div>
+      <div class="field"><label for="line_noise">Cảnh báo tiếng ồn</label><textarea id="line_noise">CẢNH BÁO: TIẾNG ỒN CAO!</textarea><button class="sendLine" data-key="line_noise" disabled>Gửi nội dung</button></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Bật / tắt tính năng</h2>
+    <div class="grid">
+      <div class="field"><label for="feat_dist">Cảm biến khoảng cách</label><select id="feat_dist"><option value="on">Bật</option><option value="off">Tắt</option></select></div>
+      <div class="field"><label for="feat_motion">Cảm biến chuyển động</label><select id="feat_motion"><option value="on">Bật</option><option value="off">Tắt</option></select></div>
+      <div class="field"><label for="feat_light">Cảm biến ánh sáng</label><select id="feat_light"><option value="on">Bật</option><option value="off">Tắt</option></select></div>
+      <div class="field"><label for="feat_pomo">Pomodoro</label><select id="feat_pomo"><option value="on">Bật</option><option value="off">Tắt</option></select></div>
+      <div class="field"><label for="feat_eyecare">Nhắc nghỉ mắt</label><select id="feat_eyecare"><option value="on">Bật</option><option value="off">Tắt</option></select></div>
+      <div class="field"><label for="feat_env">Cảnh báo nhiệt độ</label><select id="feat_env"><option value="on">Bật</option><option value="off">Tắt</option></select></div>
+      <div class="field"><label for="feat_dim">Tự giảm sáng</label><select id="feat_dim"><option value="on">Bật</option><option value="off">Tắt</option></select></div>
+    </div>
+    <div class="actions"><button id="sendFeatures" disabled>Áp dụng bật/tắt</button></div>
+  </section>
+
+
+  <section class="card">
+    <h2>Tùy chỉnh giao diện Telly</h2>
+    <div class="grid">
+      <div class="field"><label>Màu mắt</label>
+        <div class="swatches" id="eyeColors">
+          <button class="swatch" style="background:#00c8df" data-color="cyan" aria-label="Cyan" aria-pressed="true"></button>
+          <button class="swatch" style="background:#287bff" data-color="blue" aria-label="Xanh dương" aria-pressed="false"></button>
+          <button class="swatch" style="background:#20d080" data-color="green" aria-label="Xanh lá" aria-pressed="false"></button>
+          <button class="swatch" style="background:#ff70b7" data-color="pink" aria-label="Hồng" aria-pressed="false"></button>
+          <button class="swatch" style="background:#a56bff" data-color="purple" aria-label="Tím" aria-pressed="false"></button>
+          <button class="swatch" style="background:#ffd447" data-color="yellow" aria-label="Vàng" aria-pressed="false"></button>
+          <button class="swatch" style="background:#f2f5ff" data-color="white" aria-label="Trắng" aria-pressed="false"></button>
+        </div><p class="hint">Chọn màu rồi gửi sang K10.</p>
+        <button id="sendEyeColor" class="secondary" disabled>Gửi màu mắt</button>
+      </div>
+      <div class="field"><label for="accessory">Phụ kiện</label>
+        <select id="accessory"><option value="none">Không phụ kiện</option><option value="glasses">Kính</option><option value="crown">Vương miện</option><option value="headband">Băng đô</option></select>
+        <p class="hint">Chọn phụ kiện hiển thị trên khuôn mặt Telly.</p>
+        <button id="sendAccessory" class="secondary" disabled>Áp dụng phụ kiện</button>
+      </div>
+    </div>
+    <div style="background:#111827;border-radius:12px;padding:20px;text-align:center;color:white;margin-top:14px"><span id="previewEyes" style="font-size:32px;color:#00c8df">●　●</span> <span class="pill" id="previewAcc">Không phụ kiện</span><div class="hint" style="color:#cbd5e1">Xem trước giao diện (minh họa)</div></div>
+  </section>
+
+  <section class="card">
+    <h2>Quản lý thời gian học tập</h2>
+    <div class="grid">
+      <div class="field"><label for="pomo_min">Thời gian tập trung (phút)</label><input id="pomo_min" type="number" min="1" max="180" value="25"></div>
+      <div class="field"><label for="brk_min">Thời gian nghỉ (phút)</label><input id="brk_min" type="number" min="1" max="60" value="5"></div>
+      <div class="field"><label for="weekly_goal">Mục tiêu học mỗi tuần (giờ)</label><input id="weekly_goal" type="number" min="1" max="60" value="10"><p class="hint">Mục tiêu này chỉ dùng trên máy tính.</p></div>
+    </div>
+    <div class="card" style="background:#f8fafc;box-shadow:none">
+      <span class="pill" id="timerMode">SẴN SÀNG</span><div class="timer" id="studyTimer">25:00</div>
+      <div class="hint" id="timerHint">Bấm Bắt đầu để mở phiên tập trung.</div>
+      <div class="hint">Tổng thời gian học trong phiên trình duyệt: <b id="studyTotal">0 phút</b></div>
+      <div class="actions"><button id="timerStart" disabled>Bắt đầu</button><button id="timerPause" class="secondary" disabled>Tạm dừng</button><button id="timerReset" class="secondary" disabled>Đặt lại</button></div>
+    </div>
+    <div class="actions"><button id="sendStudyTimes" disabled>Gửi thời gian học/nghỉ sang K10</button></div>
+  </section>
+
+  <section class="card">
+    <h2>Nhật ký Bluetooth</h2>
+    <div id="log" class="log">Chưa có dữ liệu.</div>
+    <div class="actions"><button id="clearLog" class="secondary">Xóa nhật ký</button></div>
+  </section>
+  <p class="note">Lưu ý: Telly K10 phải chạy firmware BLE UART phiên bản mở rộng đi kèm. Trang này gửi lệnh kết thúc bằng ký tự xuống dòng. Ngưỡng dBFS là mức tương đối của micro, không phải phép đo dB SPL đã hiệu chuẩn.</p>
+</main>
+<script>
+const SERVICE = '6e400001-b5a3-f393-e0a9-e50e24dcca9e';
+const RX = '6e400002-b5a3-f393-e0a9-e50e24dcca9e';
+const TX = '6e400003-b5a3-f393-e0a9-e50e24dcca9e';
+let device=null, server=null, rxChar=null, txChar=null;
+const enc=new TextEncoder(), dec=new TextDecoder();
+const $=id=>document.getElementById(id);
+function log(s){const el=$('log');if(el.textContent==='Chưa có dữ liệu.')el.textContent='';el.textContent+=`[${new Date().toLocaleTimeString()}] ${s}\n`;el.scrollTop=el.scrollHeight;}
+function setConnected(on){
+ $('dot').classList.toggle('on',on);$('status').textContent=on?'Đã kết nối Telly K10':'Chưa kết nối';
+ ['disconnect','get','save','sendSensors','sendCalibration','sendFeatures','sendEyeColor','sendAccessory','sendStudyTimes','timerStart','timerReset'].forEach(id=>$(id).disabled=!on);
+ document.querySelectorAll('.sendLine').forEach(b=>b.disabled=!on);
+}
+async function connect(){
+ if(!navigator.bluetooth){alert('Trình duyệt này chưa hỗ trợ Web Bluetooth. Hãy dùng Chrome hoặc Edge trên máy tính.');return;}
+ try{
+  device=await navigator.bluetooth.requestDevice({filters:[{name:'Telly-K10-Config'}],optionalServices:[SERVICE]});
+  device.addEventListener('gattserverdisconnected',()=>{log('Thiết bị đã ngắt kết nối.');setConnected(false);});
+  server=await device.gatt.connect();
+  const svc=await server.getPrimaryService(SERVICE);
+  rxChar=await svc.getCharacteristic(RX);
+  txChar=await svc.getCharacteristic(TX);
+  await txChar.startNotifications();
+  txChar.addEventListener('characteristicvaluechanged',e=>{
+    const msg=dec.decode(e.target.value);
+    log('K10 → Máy tính: '+msg.trim());
+    parseConfigText(msg);
+  });
+  setConnected(true);log('Đã kết nối '+device.name);await send('get');
+ }catch(e){log('Lỗi kết nối: '+e.message);alert('Không kết nối được: '+e.message);}
+}
+async function send(cmd){
+ if(!rxChar){alert('Bạn chưa kết nối Telly K10.');return;}
+ try{
+  const data=enc.encode(cmd+'\n');
+  if(rxChar.writeValueWithResponse) await rxChar.writeValueWithResponse(data);
+  else await rxChar.writeValue(data);
+  log('Máy tính → K10: '+cmd);
+ }catch(e){log('Gửi lỗi: '+e.message);alert('Không gửi được lệnh: '+e.message);}
+}
+function val(id){return $(id).value.trim();}
+function parseConfigText(s){
+ const m=s.match(/NOISE_DBFS=(-?[\d.]+)/i);if(m)$('noise_dbfs').value=m[1];
+ const pairs=[['Focus: ','line_focus'],['Break: ','line_break'],['Alert: ','line_alert'],['Noise: ','line_noise']];
+ for(const [prefix,id] of pairs){if(s.includes(prefix))$(id).value=s.substring(s.indexOf(prefix)+prefix.length).trim();}
+}
+$('connect').addEventListener('click',connect);
+$('disconnect').addEventListener('click',()=>{if(device?.gatt?.connected)device.gatt.disconnect();});
+$('get').addEventListener('click',()=>send('get'));
+$('save').addEventListener('click',()=>send('save'));
+$('clearLog').addEventListener('click',()=>$('log').textContent='');
+$('sendSensors').addEventListener('click',async()=>{
+ const keys=['lux_dark','lux_bright','wake_cm','near_cm','tilt','noise_dbfs','eye_cm','temp_high','temp_low','pomo_min','brk_min'];
+ for(const k of keys){if(val(k)!=='')await send(`set ${k} ${val(k)}`);}
+});
+$('sendCalibration').addEventListener('click',async()=>{
+ for(const k of ['dist_offset','lux_offset','temp_offset']){if(val(k)!=='')await send(`set ${k} ${val(k)}`);}
+ log('Đã gửi các giá trị hiệu chỉnh. Bấm Lưu vào K10 để lưu lâu dài.');
+});
+document.querySelectorAll('.sendLine').forEach(b=>b.addEventListener('click',()=>send(`set ${b.dataset.key} ${$(b.dataset.key).value.trim()}`)));
+$('sendFeatures').addEventListener('click',async()=>{
+ const map={feat_dist:'dist',feat_motion:'motion',feat_light:'light',feat_pomo:'pomo',feat_eyecare:'eyecare',feat_env:'env',feat_dim:'dim'};
+ for(const [id,key] of Object.entries(map))await send(`feat ${key} ${$(id).value}`);
+});
+
+let selectedEyeColor='cyan', timerInterval=null, timerRemaining=25*60, timerRunning=false, totalStudySeconds=0, timerIsBreak=false;
+const colorHex={cyan:'#00c8df',blue:'#287bff',green:'#20d080',pink:'#ff70b7',purple:'#a56bff',yellow:'#ffd447',white:'#f2f5ff'};
+function preview(){ $('previewEyes').style.color=colorHex[selectedEyeColor]; const names={none:'Không phụ kiện',glasses:'Kính',crown:'Vương miện',headband:'Băng đô'}; $('previewAcc').textContent=names[$('accessory').value]; }
+document.querySelectorAll('.swatch').forEach(b=>b.addEventListener('click',()=>{selectedEyeColor=b.dataset.color;document.querySelectorAll('.swatch').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));preview();}));
+$('accessory').addEventListener('change',preview);
+$('sendEyeColor').addEventListener('click',()=>send('set eye_color '+selectedEyeColor));
+$('sendAccessory').addEventListener('click',()=>send('set accessory '+$('accessory').value));
+function fmtTime(sec){sec=Math.max(0,sec);return String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0');}
+function renderTimer(){ $('studyTimer').textContent=fmtTime(timerRemaining);$('timerMode').textContent=timerIsBreak?'GIỜ NGHỈ':(timerRunning?'ĐANG TẬP TRUNG':'SẴN SÀNG');$('timerHint').textContent=timerIsBreak?'Đến giờ nghỉ ngắn.':'Tập trung vào một việc tại một thời điểm.';$('studyTotal').textContent=Math.floor(totalStudySeconds/60)+' phút';$('timerPause').disabled=!timerRunning;$('timerStart').disabled=!rxChar||timerRunning; }
+function startTimer(){if(timerRunning)return;timerRunning=true;send(timerIsBreak?'feat pomo off':'feat pomo on');timerInterval=setInterval(()=>{timerRemaining--;if(!timerIsBreak)totalStudySeconds++;renderTimer();if(timerRemaining<=0){clearInterval(timerInterval);timerRunning=false;if(!timerIsBreak){timerIsBreak=true;timerRemaining=Math.max(1,Number($('brk_min').value)||5)*60;send('feat pomo off');log('Hết giờ tập trung. Đến giờ nghỉ.');}else{timerIsBreak=false;timerRemaining=Math.max(1,Number($('pomo_min').value)||25)*60;send('pomo_reset');log('Hết giờ nghỉ. Sẵn sàng học tiếp.');}renderTimer();}},1000);renderTimer();}
+$('timerStart').addEventListener('click',startTimer);
+$('timerPause').addEventListener('click',()=>{if(timerInterval)clearInterval(timerInterval);timerRunning=false;send('feat pomo off');renderTimer();});
+$('timerReset').addEventListener('click',()=>{if(timerInterval)clearInterval(timerInterval);timerRunning=false;timerIsBreak=false;timerRemaining=Math.max(1,Number($('pomo_min').value)||25)*60;send('pomo_reset');renderTimer();});
+$('sendStudyTimes').addEventListener('click',async()=>{await send('set pomo_min '+$('pomo_min').value);await send('set brk_min '+$('brk_min').value);});
+$('pomo_min').addEventListener('change',()=>{if(!timerRunning&&!timerIsBreak){timerRemaining=Math.max(1,Number($('pomo_min').value)||25)*60;renderTimer();}});
+renderTimer(); preview();
+
+</script>
+</body>
+</html>
